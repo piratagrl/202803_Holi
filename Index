@@ -1,0 +1,2294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holi Festival Courtyard — Bura Na Mano, Holi Hai!</title>
+    <style>
+      :root {
+        --ink: #221c16;
+        --muted: #6b5b4b;
+        --border: #e9dec9;
+        --sand: #faf5ec;
+        --surface: #ffffff;
+        --magenta: #e11d74;
+        --amber: #d97706;
+        --green: #16a34a;
+        --blue: #0284c7;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background: #fcf7ee;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .display-font {
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .hidden { display: none !important; }
+
+      /* Act 1: Holika Dahan Bonfire */
+      #act1-view {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+        color: #f4f6fa;
+        background: linear-gradient(180deg, #1a2230 0%, #263042 52%, #323e52 100%);
+        transition: background 1s ease, color 1s ease;
+      }
+      #act1-view.sunlit {
+        color: #221c16;
+        background: linear-gradient(180deg, #fff7e8 0%, #fcf3e3 55%, #f7e9d2 100%);
+      }
+      #bonfire-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .act1-bar {
+        position: relative;
+        z-index: 5;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .act1-brand {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .act1-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .btn-ghost-dark {
+        background: rgba(255, 255, 255, 0.1);
+        color: #e7ecf4;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.18); }
+      .btn-link-dark {
+        background: transparent;
+        color: #b8c4d6;
+        border: none;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .btn-link-dark:hover { color: #ffffff; }
+      #act1-view.sunlit .btn-ghost-dark {
+        background: rgba(255, 255, 255, 0.85);
+        color: #3f352b;
+        border-color: #e4d8c6;
+      }
+      .act1-main {
+        position: relative;
+        z-index: 5;
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 12px 24px 210px;
+        text-align: center;
+      }
+      .act1-kicker {
+        font-size: 13px;
+        font-weight: 600;
+        color: #fbbf24;
+        margin: 0;
+      }
+      .act1-title {
+        margin: 8px 0 0;
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        line-height: 1.12;
+        color: #ffffff;
+      }
+      .act1-sub {
+        margin: 12px auto 0;
+        max-width: 460px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #c6d0df;
+      }
+      .parchment-card {
+        margin-top: 26px;
+        background: #fbf5e8;
+        color: #2b231a;
+        border: 1px solid #dfd2ba;
+        border-radius: 16px;
+        padding: 22px;
+        text-align: left;
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+      }
+      .parchment-card.burning {
+        animation: parchmentBurn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        pointer-events: none;
+      }
+      @keyframes parchmentBurn {
+        0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+        45% { transform: translateY(45px) scale(0.92) rotate(-3deg); opacity: 0.95; filter: sepia(0.7) brightness(1.25); }
+        100% { transform: translateY(115px) scale(0.35) rotate(6deg); opacity: 0; filter: sepia(1) brightness(1.8); }
+      }
+      .parchment-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e7dcc7;
+        padding-bottom: 10px;
+        font-size: 12px;
+      }
+      .parchment-input {
+        width: 100%;
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #dcceb5;
+        background: rgba(255, 255, 255, 0.9);
+        font-size: 15px;
+        color: #221c16;
+      }
+      .parchment-input:focus {
+        outline: 2px solid rgba(245, 158, 11, 0.35);
+        border-color: #d97706;
+      }
+      .idea-row {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #7c6751;
+      }
+      .idea-chip {
+        background: #f3ebd8;
+        border: 1px solid #dfd2ba;
+        color: #564738;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .idea-chip:hover { background: #eae0ca; }
+      .parchment-foot {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: #8a7966;
+      }
+      .btn-fire {
+        background: #d97706;
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .btn-fire:hover { background: #b45309; }
+      #fireworks-message {
+        margin-top: 72px;
+      }
+      #fireworks-message h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        color: #221c16;
+      }
+      #fireworks-message p {
+        margin: 12px 0 0;
+        font-size: 16px;
+        color: #5c4e41;
+      }
+      .btn-enter {
+        margin-top: 24px;
+        background: #e11d74;
+        color: #ffffff;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .btn-enter:hover { background: #be185d; }
+
+      /* Act 2 Shell & Header */
+      #act2-view {
+        min-height: 100vh;
+        background: linear-gradient(180deg, #fcf7ee 0%, #faf3e6 55%, #f5ebd9 100%);
+      }
+      .topbar {
+        background: rgba(255, 255, 255, 0.88);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .nav-link {
+        background: none;
+        border: none;
+        padding: 4px 0;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .nav-link:hover { color: var(--ink); }
+      .nav-link.active {
+        color: var(--magenta);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 8px;
+        text-decoration-thickness: 2px;
+      }
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .btn-suggestion {
+        background: #eef7f0;
+        border: 1px solid #cce3d2;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #1b6b45;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .btn-suggestion:hover { background: #dcfce7; }
+      .btn-sound {
+        background: var(--sand);
+        border: 1px solid #dfd2ba;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .btn-sound:hover { background: #f1e6d2; }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 24px 48px;
+      }
+
+      /* Hub Banner & Cards */
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 40px 34px 32px;
+        box-shadow: 0 2px 10px rgba(34, 28, 22, 0.04);
+      }
+      .garland-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 28px;
+        pointer-events: none;
+      }
+      .hero-meta {
+        font-size: 12px;
+        font-weight: 600;
+        color: #7c6a58;
+      }
+      .hero-title {
+        margin: 8px 0 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.1;
+      }
+      .hero-sub {
+        margin: 10px 0 0;
+        max-width: 640px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #5c4e41;
+      }
+      .booth-grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .booth-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 2px 8px rgba(34, 28, 22, 0.04);
+      }
+      .booth-card-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .booth-kicker {
+        font-size: 12px;
+        font-weight: 600;
+        color: #7c6a58;
+      }
+      .booth-card h2 {
+        margin: 4px 0 0;
+        font-size: 20px;
+      }
+      .booth-card p {
+        margin: 14px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #5c4e41;
+      }
+      .booth-foot {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid #f3ece0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #8c7a66;
+      }
+      .btn-booth {
+        border: none;
+        border-radius: 10px;
+        padding: 9px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+      .hub-footer {
+        margin-top: 34px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: #7c6a58;
+      }
+      .btn-text {
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: #5c4e41;
+      }
+      .btn-text:hover { color: var(--ink); }
+
+      /* Booth Shared Header */
+      .booth-header {
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .booth-header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .btn-back {
+        background: #ffffff;
+        border: 1px solid #dfd2ba;
+        border-radius: 10px;
+        padding: 9px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .btn-back:hover { background: var(--sand); }
+      .booth-header h1 {
+        margin: 0;
+        font-size: clamp(1.5rem, 3vw, 1.9rem);
+      }
+      .booth-header p {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Booth 1: Rangoli & Sticker Wall */
+      .rangoli-layout {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 26px;
+        align-items: start;
+      }
+      .panel {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 2px 8px rgba(34, 28, 22, 0.04);
+      }
+      #rangoli-svg {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        user-select: none;
+      }
+      .palette-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .swatch-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+        text-align: left;
+      }
+      .swatch-btn.active {
+        border-color: var(--ink);
+        background: var(--sand);
+        box-shadow: 0 0 0 2px rgba(34, 28, 22, 0.14);
+      }
+      .swatch-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        flex-shrink: 0;
+        border: 1px solid rgba(0,0,0,0.12);
+      }
+      .btn-full {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid #dfd2ba;
+        background: var(--sand);
+        color: var(--ink);
+      }
+      .btn-full.active-dark {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #ffffff;
+      }
+      .toggle-row {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid #f0e6d6;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .switch-btn {
+        width: 48px;
+        height: 28px;
+        border-radius: 999px;
+        border: none;
+        padding: 3px;
+        background: #d6c6ac;
+        display: flex;
+        align-items: center;
+        transition: background 0.15s ease;
+        flex-shrink: 0;
+      }
+      .switch-btn.on { background: var(--magenta); justify-content: flex-end; }
+      .switch-knob {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      }
+      .btn-primary-pink {
+        width: 100%;
+        margin-top: 16px;
+        padding: 11px 16px;
+        border-radius: 10px;
+        border: none;
+        background: var(--magenta);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .btn-primary-pink:hover { background: #be185d; }
+      .two-col-btns {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .btn-dark {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: none;
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .btn-outline {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #dfd2ba;
+        background: #ffffff;
+        color: #5c4e41;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .sticker-wall-box {
+        position: relative;
+        margin-top: 16px;
+        height: 440px;
+        border-radius: 14px;
+        border: 1px solid #e5dac6;
+        background-color: #faf4e8;
+        background-image: radial-gradient(rgba(168, 148, 120, 0.2) 1px, transparent 1px);
+        background-size: 20px 20px;
+        overflow: hidden;
+      }
+      .sticker-item {
+        position: absolute;
+        width: 128px;
+        transition: transform 0.25s ease;
+      }
+      .sticker-item:hover {
+        z-index: 999 !important;
+      }
+      .sticker-badge {
+        background: #ffffff;
+        padding: 5px;
+        border-radius: 999px;
+        box-shadow: 0 6px 16px rgba(34, 28, 22, 0.16);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      /* Booth 2: Color Splash */
+      .splash-toolbar {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .seg-group {
+        background: #f5efe4;
+        padding: 4px;
+        border-radius: 10px;
+        display: inline-flex;
+        gap: 4px;
+      }
+      .seg-btn {
+        border: none;
+        background: transparent;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .seg-btn.active {
+        background: #ffffff;
+        color: var(--ink);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      }
+      .color-dots {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .color-dot-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        border: 2px solid #ffffff;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      }
+      .color-dot-btn.active {
+        border-color: var(--ink);
+        transform: scale(1.12);
+      }
+      .splash-stage {
+        position: relative;
+        height: 500px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        background: #faf3e6;
+      }
+      .splash-stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+
+      /* Booth 3: Wheel of Colors */
+      .wheel-layout {
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .wheel-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+      .wheel-pointer {
+        position: absolute;
+        top: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        pointer-events: none;
+      }
+      .fortune-card {
+        position: relative;
+        overflow: hidden;
+        background: #fffdf9;
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 10px 28px rgba(34, 28, 22, 0.08);
+      }
+      .fortune-box {
+        margin-top: 16px;
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid rgba(0,0,0,0.08);
+      }
+
+      /* Booth 4: Gujiya Dash */
+      .hud-bar {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px 18px;
+      }
+      .hud-label { display: block; font-size: 11px; color: #7c6a58; }
+      .hud-val { font-size: 18px; font-weight: 700; }
+      .arcade-wrap {
+        position: relative;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      #gujiya-canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: none;
+      }
+      .arcade-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(34, 28, 22, 0.36);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .arcade-modal {
+        width: 100%;
+        max-width: 460px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px;
+        text-align: center;
+        box-shadow: 0 20px 44px rgba(0,0,0,0.18);
+      }
+      .legend-grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        text-align: left;
+        font-size: 12px;
+      }
+      .legend-item {
+        padding: 10px;
+        border-radius: 10px;
+      }
+
+      @media (max-width: 880px) {
+        .booth-grid, .rangoli-layout, .wheel-layout {
+          grid-template-columns: 1fr;
+        }
+        .nav-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Act 1: Holika Dahan Bonfire -->
+    <section id="act1-view">
+      <canvas id="bonfire-canvas" aria-hidden="true"></canvas>
+      <div class="act1-bar">
+        <span class="act1-brand display-font">Holika Dahan Courtyard</span>
+        <div class="act1-actions">
+          <button type="button" class="btn-ghost-dark sound-toggle-btn">Sound On</button>
+          <button type="button" class="btn-link-dark" id="skip-to-courtyard-btn">Skip to Courtyard →</button>
+        </div>
+      </div>
+
+      <main class="act1-main">
+        <div id="twilight-prompt">
+          <p class="act1-kicker">Act 1 · Holika Dahan Bonfire</p>
+          <h1 class="display-font">Let Winter Gloom Go Up in Embers</h1>
+          <p class="act1-sub">
+            Jot down a lingering winter grumble or minor office pet peeve on the parchment slip
+            below. Nothing is saved or logged—just toss it into the fire to welcome spring.
+          </p>
+
+          <form id="parchment-form" class="parchment-card">
+            <div class="parchment-head">
+              <strong style="color:#7c6751">Digital Parchment Slip</strong>
+              <span style="color:#94826e">Private · Never stored</span>
+            </div>
+            <input
+              id="gloom-input"
+              class="parchment-input"
+              type="text"
+              maxlength="80"
+              placeholder="e.g., March slush, reply-all emails, cold coffee..."
+            />
+            <div class="idea-row">
+              <span>Ideas:</span>
+              <button type="button" class="idea-chip" data-idea="March slush">March slush</button>
+              <button type="button" class="idea-chip" data-idea="Reply-all emails">Reply-all emails</button>
+              <button type="button" class="idea-chip" data-idea="Cold coffee">Cold coffee</button>
+              <button type="button" class="idea-chip" data-idea="Grey winter commutes">Grey winter commutes</button>
+            </div>
+            <div class="parchment-foot">
+              <span id="burn-status">Ready for the bonfire</span>
+              <button type="submit" class="btn-fire">Toss into the Fire</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="fireworks-message" class="hidden">
+          <h2 class="display-font">Bura Na Mano, Holi Hai!</h2>
+          <p id="burned-summary"></p>
+          <button type="button" class="btn-enter" id="enter-courtyard-btn">Enter Courtyard →</button>
+        </div>
+      </main>
+    </section>
+
+    <!-- Act 2: Courtyard Hub & Four Booths -->
+    <section id="act2-view" class="hidden">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <button type="button" class="brand-btn display-font" data-nav="courtyard">Holi Courtyard</button>
+          <nav class="nav-links">
+            <button type="button" class="nav-link active" data-nav="courtyard">Courtyard</button>
+            <button type="button" class="nav-link" data-nav="rangoli">Rangoli</button>
+            <button type="button" class="nav-link" data-nav="splash">Color Splash</button>
+            <button type="button" class="nav-link" data-nav="wheel">Color Wheel</button>
+            <button type="button" class="nav-link" data-nav="gujiya">Gujiya Dash</button>
+          </nav>
+          <div class="topbar-actions">
+            <a
+              href="https://script.google.com/a/macros/google.com/s/AKfycbyZtq4Vzcgrn4gGsuVAvfh2LSpX312QdM2vAJjLcwotLBe12-x0smTYUPl7cnsB7HVc/exec"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-suggestion"
+            >Suggestion Box</a>
+            <button type="button" class="btn-sound sound-toggle-btn">Sound On</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <!-- Hub View -->
+        <div id="view-courtyard">
+          <section class="hero-card">
+            <svg viewBox="0 0 900 32" class="garland-svg" preserveAspectRatio="none" aria-hidden="true" id="hero-garland"></svg>
+            <div class="hero-meta">Sunlit Holi Courtyard · Act 2 · Four Mini-Game Booths</div>
+            <h1 class="hero-title display-font">Bura Na Mano, Holi Hai!</h1>
+            <p class="hero-sub">
+              “Don’t mind, it’s Holi!” Welcome to the spring courtyard. Pick any of the four festive
+              booths below—each activity is quick, joyful, and playable in under a minute.
+            </p>
+          </section>
+
+          <section class="booth-grid">
+            <article class="booth-card">
+              <div>
+                <div class="booth-card-top">
+                  <div>
+                    <div class="booth-kicker">Creative Tap-to-Fill · Under 1 min</div>
+                    <h2>Rangoli Mandala Builder</h2>
+                  </div>
+                </div>
+                <p>
+                  Tap petals and background rings with vibrant gulal sand colors, toggle mirror
+                  symmetry, switch patterns, and post your mandala as a sticker to the shared wall.
+                </p>
+              </div>
+              <div class="booth-foot">
+                <span>No sign-in required</span>
+                <button type="button" class="btn-booth" style="background:#e11d74" data-nav="rangoli">Open Mandala →</button>
+              </div>
+            </article>
+
+            <article class="booth-card">
+              <div>
+                <div class="booth-card-top">
+                  <div>
+                    <div class="booth-kicker">Pure Stress-Relief Toy · Free play</div>
+                    <h2>Color-Splash Courtyard</h2>
+                  </div>
+                </div>
+                <p>
+                  Throw billowing clouds of gulal powder or pop pichkari water balloons across the
+                  courtyard stone with rainbow shuffle and quick rinse.
+                </p>
+              </div>
+              <div class="booth-foot">
+                <span>No sign-in required</span>
+                <button type="button" class="btn-booth" style="background:#0284c7" data-nav="splash">Splash Colors →</button>
+              </div>
+            </article>
+
+            <article class="booth-card">
+              <div>
+                <div class="booth-card-top">
+                  <div>
+                    <div class="booth-kicker">Spring Fortune &amp; E-Card · 30 sec</div>
+                    <h2>Wheel of Colors</h2>
+                  </div>
+                </div>
+                <p>
+                  Spin the festival color wheel to discover your spring color meaning and reveal a
+                  screenshot-ready Holi fortune card.
+                </p>
+              </div>
+              <div class="booth-foot">
+                <span>No sign-in required</span>
+                <button type="button" class="btn-booth" style="background:#f59e0b" data-nav="wheel">Spin the Wheel →</button>
+              </div>
+            </article>
+
+            <article class="booth-card">
+              <div>
+                <div class="booth-card-top">
+                  <div>
+                    <div class="booth-kicker">45-Second Arcade Game · 45 sec</div>
+                    <h2>Gujiya &amp; Gulal Dash</h2>
+                  </div>
+                </div>
+                <p>
+                  Slide your festive basket to catch sweet gujiya pastries, thandai cups, and
+                  marigold garlands while dodging plain water buckets.
+                </p>
+              </div>
+              <div class="booth-foot">
+                <span>No sign-in required</span>
+                <button type="button" class="btn-booth" style="background:#16a34a" data-nav="gujiya">Play Arcade →</button>
+              </div>
+            </article>
+          </section>
+
+          <footer class="hub-footer">
+            <button type="button" class="btn-text" id="revisit-bonfire-btn">Revisit Holika Dahan Bonfire</button>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+              <a
+                href="https://script.google.com/a/macros/google.com/s/AKfycbyZtq4Vzcgrn4gGsuVAvfh2LSpX312QdM2vAJjLcwotLBe12-x0smTYUPl7cnsB7HVc/exec"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="font-weight:600;color:#1b6b45;text-decoration:underline;text-underline-offset:4px"
+              >Suggestion Box</a>
+              <span>Self-contained seasonal edition · Open through March 11, 2028 at 11:59 PM</span>
+            </div>
+          </footer>
+        </div>
+
+        <!-- Booth 1: Rangoli Mandala Builder -->
+        <div id="view-rangoli" class="hidden">
+          <div class="booth-header">
+            <div class="booth-header-left">
+              <button type="button" class="btn-back" data-nav="courtyard">← Back to Courtyard</button>
+              <div>
+                <h1>Rangoli Mandala Builder</h1>
+                <p id="rangoli-meta"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rangoli-layout">
+            <div class="panel">
+              <svg id="rangoli-svg" viewBox="0 0 500 500" role="img" aria-label="Rangoli Mandala"></svg>
+            </div>
+            <aside class="panel">
+              <h2 style="margin:0;font-size:18px">Gulal Sand Palette</h2>
+              <p style="margin:4px 0 0;font-size:12px;color:#6b5b4b">
+                Tap petals or the background rings between them to fill with color.
+              </p>
+              <div id="rangoli-palette" class="palette-grid"></div>
+              <button type="button" id="rangoli-eraser-btn" class="btn-full">Clear Single Section (Eraser)</button>
+
+              <div class="toggle-row">
+                <div>
+                  <div style="font-size:13px;font-weight:600">Mirror Symmetry</div>
+                  <div id="symmetry-desc" style="font-size:12px;color:#6b5b4b">
+                    Clicking one petal or gap fills the whole ring.
+                  </div>
+                </div>
+                <button type="button" id="symmetry-toggle" class="switch-btn on" role="switch" aria-checked="true">
+                  <span class="switch-knob"></span>
+                </button>
+              </div>
+
+              <button type="button" id="post-sticker-btn" class="btn-primary-pink">Post Sticker to Wall</button>
+              <div class="two-col-btns">
+                <button type="button" id="switch-pattern-btn" class="btn-dark">Switch Pattern</button>
+                <button type="button" id="clear-mandala-btn" class="btn-outline">Clear</button>
+              </div>
+            </aside>
+          </div>
+
+          <section class="panel" id="sticker-wall-section" style="margin-top:26px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #f3ece0;padding-bottom:12px">
+              <div>
+                <h2 style="margin:0;font-size:20px">Courtyard Sticker Wall</h2>
+                <p id="sticker-wall-count" style="margin:3px 0 0;font-size:12px;color:#6b5b4b"></p>
+              </div>
+              <button type="button" id="clear-wall-btn" class="btn-text hidden">Clear Wall</button>
+            </div>
+            <div id="sticker-wall-box" class="sticker-wall-box"></div>
+          </section>
+        </div>
+
+        <!-- Booth 2: Color-Splash Courtyard -->
+        <div id="view-splash" class="hidden">
+          <div class="booth-header">
+            <div class="booth-header-left">
+              <button type="button" class="btn-back" data-nav="courtyard">← Back to Courtyard</button>
+              <div>
+                <h1>Color-Splash Courtyard</h1>
+                <p>Click or drag anywhere on the courtyard stone to throw gulal puffs or pop water balloons.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="splash-toolbar">
+            <div class="seg-group">
+              <button type="button" class="seg-btn active" data-splash-tool="powder">Gulal Powder</button>
+              <button type="button" class="seg-btn" data-splash-tool="balloon">Water Balloons</button>
+            </div>
+            <div id="splash-swatches" class="color-dots"></div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button type="button" id="rainbow-shuffle-btn" class="btn-back" style="border-color:#e11d74;background:#fdf2f8;color:#be185d">
+                Rainbow Shuffle: On
+              </button>
+              <button type="button" id="rinse-courtyard-btn" class="btn-booth" style="background:#0284c7">
+                Rinse Courtyard
+              </button>
+            </div>
+          </div>
+
+          <div class="splash-stage" id="splash-stage">
+            <canvas id="splash-pigment"></canvas>
+            <canvas id="splash-fx" style="cursor:crosshair"></canvas>
+          </div>
+        </div>
+
+        <!-- Booth 3: Wheel of Colors -->
+        <div id="view-wheel" class="hidden">
+          <div class="booth-header">
+            <div class="booth-header-left">
+              <button type="button" class="btn-back" data-nav="courtyard">← Back to Courtyard</button>
+              <div>
+                <h1>Wheel of Colors</h1>
+                <p>Spin to reveal your Holi color, its spring meaning, and a screenshot-ready fortune card.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wheel-layout">
+            <div class="panel" style="display:flex;flex-direction:column;align-items:center">
+              <div class="wheel-wrap">
+                <div class="wheel-pointer" aria-hidden="true">
+                  <svg width="32" height="34" viewBox="0 0 32 34">
+                    <polygon points="16,32 3,4 29,4" fill="#221c16" stroke="#fffdf9" stroke-width="2.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <svg id="wheel-svg" width="380" height="380" viewBox="0 0 380 380" style="max-width:100%"></svg>
+              </div>
+              <button type="button" id="spin-wheel-btn" class="btn-dark" style="margin-top:18px;padding:12px 24px;font-size:14px">
+                Spin the Wheel
+              </button>
+            </div>
+
+            <div id="wheel-result-pane"></div>
+          </div>
+        </div>
+
+        <!-- Booth 4: Gujiya & Gulal Dash -->
+        <div id="view-gujiya" class="hidden">
+          <div class="booth-header">
+            <div class="booth-header-left">
+              <button type="button" class="btn-back" data-nav="courtyard">← Back to Courtyard</button>
+              <div>
+                <h1>Gujiya &amp; Gulal Dash</h1>
+                <p>45-second dash · Catch festive treats and dodge plain water buckets.</p>
+              </div>
+            </div>
+            <div class="hud-bar">
+              <div><span class="hud-label">Time Left</span><span id="hud-time" class="hud-val mono">45.0s</span></div>
+              <div><span class="hud-label">Score</span><span id="hud-score" class="hud-val mono" style="color:#16a34a">0</span></div>
+              <div><span class="hud-label">Streak</span><span id="hud-streak" class="hud-val mono" style="color:#e11d74">0</span></div>
+            </div>
+          </div>
+
+          <div class="arcade-wrap">
+            <canvas id="gujiya-canvas" width="820" height="460"></canvas>
+            <div id="arcade-title-overlay" class="arcade-overlay">
+              <div class="arcade-modal">
+                <h2 style="margin:0;font-size:26px">Ready for the 45-Second Dash?</h2>
+                <p style="margin:8px 0 0;font-size:14px;color:#5c4e41">
+                  Slide your basket using your mouse, finger, or Left/Right arrow keys. Catch 6 treats in a row for a 2x streak bonus!
+                </p>
+                <div class="legend-grid">
+                  <div class="legend-item" style="background:#fffbeb;color:#78350f"><strong>Gujiya Pastry</strong> · +10 pts</div>
+                  <div class="legend-item" style="background:#fff7ed;color:#9a3412"><strong>Thandai Cup</strong> · +20 pts</div>
+                  <div class="legend-item" style="background:#fdf2f8;color:#9d174d"><strong>Marigold Garland</strong> · +30 pts</div>
+                  <div class="legend-item" style="background:#f0f9ff;color:#075985"><strong>Water Bucket</strong> · -15 pts (Dodge!)</div>
+                </div>
+                <button type="button" id="start-dash-btn" class="btn-booth" style="margin-top:20px;background:#16a34a;padding:12px 24px;font-size:14px">
+                  Start 45s Dash
+                </button>
+              </div>
+            </div>
+
+            <div id="arcade-over-overlay" class="arcade-overlay hidden">
+              <div class="arcade-modal">
+                <h2 style="margin:0;font-size:26px">Bura Na Mano, Holi Hai!</h2>
+                <p id="final-score-line" style="margin:8px 0 0;font-size:15px;color:#5c4e41"></p>
+                <div id="final-breakdown" class="legend-grid" style="background:#faf5ec;padding:14px;border-radius:12px"></div>
+                <div style="margin-top:20px;display:flex;justify-content:center;gap:12px">
+                  <button type="button" id="play-again-btn" class="btn-booth" style="background:#16a34a;padding:11px 20px">Play Again</button>
+                  <button type="button" class="btn-back" data-nav="courtyard">Courtyard</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <span style="font-size:12px;color:#7c6a58">Controls: Move cursor or finger across the courtyard, or use Arrow keys / A &amp; D.</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" id="steer-left-btn" class="btn-back">◀</button>
+              <button type="button" id="steer-right-btn" class="btn-back">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        var GULAL_COLORS = [{"id":"magenta","name":"Magenta Pink","hex":"#E11D74","lightHex":"#FCE7F3","meaningTitle":"Joy & Playfulness","meaningSubtitle":"Heartfelt laughter and lighthearted moments","blessing":"May your spring days overflow with unhurried laughter, spontaneous celebrations, and warm company.","fortunes":["Don’t take things too seriously this week—a spontaneous laugh or small surprise will make your whole day.","May bright bursts of joy, good banter, and lighthearted fun find you right in the middle of a busy week.","Here’s to celebrating the little things—may an unexpected bright spot put a spring right back in your step.","Life’s too short for gray days—may vibrant energy and great company keep you smiling all season long.","Wishing you playful luck, genuine laughter, and a reminder of how much your positive energy lifts others."]},{"id":"marigold","name":"Marigold Yellow","hex":"#F59E0B","lightHex":"#FEF3C7","meaningTitle":"Sunshine & New Energy","meaningSubtitle":"Golden warmth and bright momentum","blessing":"May golden morning light clear away winter fatigue and spark fresh energy in everything you start.","fortunes":["May golden sunshine clear away the winter chill and bring warm, effortless energy to your week.","Bright days are heading your way—expect an easy win and a genuine reason to smile before Friday.","Here’s to catching a second wind—may your optimism and good humor light up every room you enter.","May sunny skies and good timing line up to make your toughest task feel surprisingly easy.","Wishing you a week full of warm coffee, good company, and bright moments that lift your spirits."]},{"id":"peacock","name":"Peacock Blue","hex":"#0284C7","lightHex":"#E0F2FE","meaningTitle":"Calm & Clarity","meaningSubtitle":"Steady focus and open skies","blessing":"May cool clarity steady your mind, turning busy afternoons into calm, creative flow.","fortunes":["May clear spring skies settle any lingering stress and give your best ideas plenty of room to breathe.","A busy puzzle is about to click into place—trust your calm instincts and take a well-earned breath.","Here’s to peaceful mornings, smooth sailing, and the quiet confidence that everything is on track.","May cool clarity wash away the noise this week so you can focus only on what truly matters.","Wishing you a steady, unhurried rhythm this spring—with calm waters and clear horizons ahead."]},{"id":"parrot","name":"Parrot Green","hex":"#16A34A","lightHex":"#DCFCE7","meaningTitle":"Fresh Beginnings","meaningSubtitle":"Renewal, growth, and springtime luck","blessing":"May fresh green shoots bring gentle renewal, good fortune, and thriving plans all season long.","fortunes":["May fresh green shoots bring gentle renewal, good fortune, and thriving plans all season long.","Something you’ve been patiently tending is ready to bloom—say yes to a fresh start this week.","Here’s to turning over a bright new leaf—may easy momentum carry your best ideas forward.","Spring is opening a fresh chapter for you—expect a welcome surprise right where you least expect it.","May new energy, steady growth, and small everyday wins brighten every corner of your month."]},{"id":"vermilion","name":"Vermilion Red","hex":"#DC2626","lightHex":"#FEE2E2","meaningTitle":"Courage & Warmth","meaningSubtitle":"Bold spirit and festive affection","blessing":"May bold confidence and heartfelt warmth surround your home, work, and favorite people.","fortunes":["Bold momentum is on your side—trust your gut and take the leap on that idea you’ve been holding back.","May warm camaraderie and fearless confidence power you through every goal on your list this spring.","Here’s to stepping forward with heart—may your enthusiasm spark something wonderful this month.","Your spark is contagious—don’t be surprised when your energy inspires someone else’s breakthrough.","Wishing you fierce good luck, heartfelt connections, and the courage to chase what excites you most."]},{"id":"tangerine","name":"Tangerine Orange","hex":"#EA580C","lightHex":"#FFEDD5","meaningTitle":"Creativity & Spark","meaningSubtitle":"Curious ideas and joyful enthusiasm","blessing":"May every curious idea catch a bright spark and bloom into something wonderful this spring.","fortunes":["A burst of creative inspiration is right around the corner—follow your curiosity and see where it leads.","May fresh perspective turn an ordinary afternoon into your brightest breakthrough of the season.","Here’s to thinking outside the box—may playful experimentation lead you straight to a winning idea.","Your cleverest solution is closer than you think—a fresh angle will unlock it when you step back and smile.","Wishing you lively conversations, bright ideas, and a spring season bursting with creative energy."]}];
+        var LOCK_DATE = new Date(2028, 2, 11, 23, 59, 0);
+
+        if (Date.now() >= LOCK_DATE.getTime()) {
+          document.body.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#faf5ec;text-align:center;">' +
+            '<div style="max-width:460px;background:#fff;border:1px solid #e5dac9;border-radius:18px;padding:32px;">' +
+            '<h1 style="margin:0 0 12px;font-family:Georgia,serif;">Holi Courtyard Has Wrapped Up</h1>' +
+            '<p style="margin:0;color:#665b4f;font-size:15px;line-height:1.6;">The Holi Festival of Colors closed on March 11, 2028 at 11:59 PM. Serve construction.html from Code.gs for the seasonal sign-off page.</p>' +
+            '</div></div>';
+          return;
+        }
+
+        // Web Audio Sound Synthesizer
+        var sound = {
+          ctx: null,
+          muted: false,
+          getCtx: function () {
+            if (this.muted) return null;
+            if (!this.ctx) {
+              var AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return null;
+              this.ctx = new AC();
+            }
+            if (this.ctx.state === 'suspended') this.ctx.resume().catch(function () {});
+            return this.ctx;
+          },
+          tone: function (freq, dur, type, vol, endFreq) {
+            var ctx = this.getCtx();
+            if (!ctx) return;
+            var now = ctx.currentTime;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+            gain.gain.setValueAtTime(vol || 0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + dur);
+          },
+          whoosh: function () {
+            var ctx = this.getCtx();
+            if (!ctx) return;
+            var len = Math.floor(ctx.sampleRate * 0.8);
+            var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+            var data = buf.getChannelData(0);
+            for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+            var src = ctx.createBufferSource();
+            src.buffer = buf;
+            var filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(420, ctx.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(1100, ctx.currentTime + 0.6);
+            var gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.18, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            src.start();
+          },
+          firework: function () {
+            var self = this;
+            self.tone(180 + Math.random() * 220, 0.16, 'triangle', 0.07, 65);
+            setTimeout(function () { self.tone(580 + Math.random() * 340, 0.22, 'sine', 0.05, 880); }, 60);
+          },
+          fanfare: function () {
+            var notes = [523.25, 659.25, 783.99, 1046.5];
+            var self = this;
+            notes.forEach(function (n, idx) {
+              setTimeout(function () { self.tone(n, 0.22, 'triangle', 0.07); }, idx * 90);
+            });
+          }
+        };
+
+        var soundBtns = document.querySelectorAll('.sound-toggle-btn');
+        soundBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sound.muted = !sound.muted;
+            soundBtns.forEach(function (b) {
+              b.textContent = sound.muted ? 'Sound Off' : 'Sound On';
+            });
+          });
+        });
+
+        // Hero Marigold Garland
+        var garlandSvg = document.getElementById('hero-garland');
+        var gHtml = '';
+        for (var gi = 0; gi < 18; gi++) {
+          var gx = gi * 50 + 25;
+          gHtml += '<path d="M ' + (gx - 25) + ' 0 Q ' + gx + ' 24 ' + (gx + 25) + ' 0" fill="none" stroke="#16a34a" stroke-width="2" />';
+          gHtml += '<circle cx="' + gx + '" cy="13" r="6" fill="' + (gi % 2 === 0 ? '#f59e0b' : '#ea580c') + '" />';
+          gHtml += '<circle cx="' + gx + '" cy="13" r="2.2" fill="#fef3c7" />';
+        }
+        garlandSvg.innerHTML = gHtml;
+
+        // ---------------- ACT 1: HOLIKA DAHAN BONFIRE ----------------
+        var act1View = document.getElementById('act1-view');
+        var act2View = document.getElementById('act2-view');
+        var bonfireCanvas = document.getElementById('bonfire-canvas');
+        var bCtx = bonfireCanvas.getContext('2d');
+        var introPhase = 'twilight';
+        var embers = [];
+        var fireworks = [];
+        var bTick = 0;
+        var fwTick = 0;
+        var act1Running = true;
+
+        function resizeBonfire() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          bonfireCanvas.width = window.innerWidth * dpr;
+          bonfireCanvas.height = window.innerHeight * dpr;
+          bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeBonfire();
+        window.addEventListener('resize', resizeBonfire);
+
+        function spawnBonfireFirework(cx, cy) {
+          var color = GULAL_COLORS[Math.floor(Math.random() * GULAL_COLORS.length)].hex;
+          for (var i = 0; i < 42; i++) {
+            var angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+            var speed = 2.2 + Math.random() * 5.2;
+            fireworks.push({
+              x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+              size: 3 + Math.random() * 4, alpha: 1, color: color
+            });
+          }
+          sound.firework();
+        }
+
+        function renderBonfire() {
+          if (!act1Running) return;
+          bTick += 0.045;
+          var w = window.innerWidth;
+          var h = window.innerHeight;
+          bCtx.clearRect(0, 0, w, h);
+          var fireX = w / 2;
+          var fireY = Math.min(h - 95, h * 0.78);
+
+          if (introPhase !== 'fireworks') {
+            var gr = introPhase === 'burning' ? 320 : 230 + Math.sin(bTick * 2.2) * 14;
+            var glow = bCtx.createRadialGradient(fireX, fireY - 30, 12, fireX, fireY - 30, gr);
+            glow.addColorStop(0, 'rgba(251, 146, 60, 0.34)');
+            glow.addColorStop(0.45, 'rgba(245, 158, 11, 0.14)');
+            glow.addColorStop(1, 'rgba(30, 38, 51, 0)');
+            bCtx.fillStyle = glow;
+            bCtx.fillRect(0, 0, w, h);
+
+            bCtx.fillStyle = 'rgba(15, 20, 28, 0.45)';
+            bCtx.beginPath();
+            bCtx.ellipse(fireX, fireY + 18, 92, 22, 0, 0, Math.PI * 2);
+            bCtx.fill();
+
+            bCtx.save();
+            bCtx.translate(fireX, fireY + 6);
+            bCtx.fillStyle = '#4a2e1b';
+            bCtx.fillRect(-52, -8, 104, 15);
+            bCtx.rotate(-0.24);
+            bCtx.fillStyle = '#3b2314';
+            bCtx.fillRect(-48, -10, 96, 14);
+            bCtx.rotate(0.48);
+            bCtx.fillStyle = '#573620';
+            bCtx.fillRect(-48, -10, 96, 14);
+            bCtx.restore();
+
+            for (var s = 0; s < 9; s++) {
+              var ang = (s / 8) * Math.PI;
+              bCtx.fillStyle = s % 2 === 0 ? '#4b5563' : '#64748b';
+              bCtx.beginPath();
+              bCtx.ellipse(fireX + Math.cos(ang) * 76, fireY + 12 + Math.sin(ang) * 14, 13, 8, 0, 0, Math.PI * 2);
+              bCtx.fill();
+            }
+
+            var boost = introPhase === 'burning' ? 1.32 : 1;
+            var drawFlame = function (ox, wd, ht, col, spd) {
+              var sway = Math.sin(bTick * spd + ox) * 9;
+              var tipY = fireY - ht * boost + Math.cos(bTick * spd * 1.3) * 6;
+              bCtx.fillStyle = col;
+              bCtx.beginPath();
+              bCtx.moveTo(fireX + ox - wd / 2, fireY + 2);
+              bCtx.quadraticCurveTo(fireX + ox - wd * 0.55, fireY - ht * 0.45 * boost, fireX + ox + sway, tipY);
+              bCtx.quadraticCurveTo(fireX + ox + wd * 0.55, fireY - ht * 0.45 * boost, fireX + ox + wd / 2, fireY + 2);
+              bCtx.closePath();
+              bCtx.fill();
+            };
+            drawFlame(-16, 48, 86, 'rgba(220,38,38,0.88)', 1.7);
+            drawFlame(18, 44, 78, 'rgba(234,88,12,0.88)', 2.1);
+            drawFlame(0, 62, 114, 'rgba(249,115,22,0.92)', 1.9);
+            drawFlame(0, 38, 76, 'rgba(251,191,36,0.95)', 2.5);
+            drawFlame(0, 18, 42, 'rgba(254,243,199,0.96)', 3.1);
+
+            if (Math.random() < (introPhase === 'burning' ? 0.65 : 0.25)) {
+              embers.push({
+                x: fireX + (Math.random() - 0.5) * 44,
+                y: fireY - 32 - Math.random() * 35,
+                vx: (Math.random() - 0.5) * 1.2,
+                vy: -(1.1 + Math.random() * 2.1),
+                size: 1.5 + Math.random() * 2.2,
+                alpha: 0.9,
+                color: Math.random() > 0.4 ? '#fbbf24' : '#f97316'
+              });
+            }
+          } else {
+            fwTick++;
+            if (fwTick === 1 || fwTick === 18 || fwTick === 36 || (fwTick > 40 && fwTick % 65 === 0)) {
+              spawnBonfireFirework(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.34));
+            }
+          }
+
+          for (var ei = embers.length - 1; ei >= 0; ei--) {
+            var em = embers[ei];
+            em.x += em.vx + Math.sin(bTick + ei) * 0.3;
+            em.y += em.vy;
+            em.alpha -= 0.011;
+            if (em.alpha <= 0) { embers.splice(ei, 1); continue; }
+            bCtx.save();
+            bCtx.globalAlpha = em.alpha;
+            bCtx.fillStyle = em.color;
+            bCtx.beginPath();
+            bCtx.arc(em.x, em.y, em.size, 0, Math.PI * 2);
+            bCtx.fill();
+            bCtx.restore();
+          }
+
+          for (var fi = fireworks.length - 1; fi >= 0; fi--) {
+            var fw = fireworks[fi];
+            fw.x += fw.vx;
+            fw.y += fw.vy;
+            fw.vy += 0.06;
+            fw.vx *= 0.985;
+            fw.alpha -= 0.014;
+            if (fw.alpha <= 0) { fireworks.splice(fi, 1); continue; }
+            bCtx.save();
+            bCtx.globalAlpha = fw.alpha;
+            bCtx.fillStyle = fw.color;
+            bCtx.beginPath();
+            bCtx.arc(fw.x, fw.y, fw.size, 0, Math.PI * 2);
+            bCtx.fill();
+            bCtx.restore();
+          }
+
+          requestAnimationFrame(renderBonfire);
+        }
+        requestAnimationFrame(renderBonfire);
+
+        var gloomInput = document.getElementById('gloom-input');
+        document.querySelectorAll('.idea-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            gloomInput.value = chip.getAttribute('data-idea');
+          });
+        });
+
+        var parchmentForm = document.getElementById('parchment-form');
+        var twilightPrompt = document.getElementById('twilight-prompt');
+        var fireworksMessage = document.getElementById('fireworks-message');
+        var skipBtn = document.getElementById('skip-to-courtyard-btn');
+
+        parchmentForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (introPhase !== 'twilight') return;
+          var note = gloomInput.value.trim() || 'Winter gloom';
+          introPhase = 'burning';
+          document.getElementById('burn-status').textContent = 'Burning "' + note + '"...';
+          parchmentForm.classList.add('burning');
+          sound.whoosh();
+
+          var fireX = window.innerWidth / 2;
+          var fireY = Math.min(window.innerHeight - 95, window.innerHeight * 0.78) - 30;
+          for (var i = 0; i < 65; i++) {
+            embers.push({
+              x: fireX + (Math.random() - 0.5) * 55,
+              y: fireY - Math.random() * 25,
+              vx: (Math.random() - 0.5) * 3.2,
+              vy: -(2.5 + Math.random() * 4.8),
+              size: 2 + Math.random() * 3.5,
+              alpha: 1,
+              color: Math.random() > 0.35 ? '#fbbf24' : '#fb923c'
+            });
+          }
+
+          setTimeout(function () {
+            introPhase = 'fireworks';
+            fwTick = 0;
+            act1View.classList.add('sunlit');
+            twilightPrompt.classList.add('hidden');
+            skipBtn.classList.add('hidden');
+            document.getElementById('burned-summary').textContent = '“' + note + '” is up in embers.';
+            fireworksMessage.classList.remove('hidden');
+          }, 1050);
+        });
+
+        function openCourtyard() {
+          act1Running = false;
+          act1View.classList.add('hidden');
+          act2View.classList.remove('hidden');
+          switchView('courtyard');
+        }
+
+        function reopenBonfire() {
+          introPhase = 'twilight';
+          embers = [];
+          fireworks = [];
+          fwTick = 0;
+          gloomInput.value = '';
+          document.getElementById('burn-status').textContent = 'Ready for the bonfire';
+          parchmentForm.classList.remove('burning');
+          act1View.classList.remove('sunlit');
+          twilightPrompt.classList.remove('hidden');
+          skipBtn.classList.remove('hidden');
+          fireworksMessage.classList.add('hidden');
+          act2View.classList.add('hidden');
+          act1View.classList.remove('hidden');
+          act1Running = true;
+          requestAnimationFrame(renderBonfire);
+        }
+
+        skipBtn.addEventListener('click', openCourtyard);
+        document.getElementById('enter-courtyard-btn').addEventListener('click', openCourtyard);
+        document.getElementById('revisit-bonfire-btn').addEventListener('click', reopenBonfire);
+
+        // ---------------- NAVIGATION ----------------
+        var currentView = 'courtyard';
+        function switchView(target) {
+          currentView = target;
+          ['courtyard', 'rangoli', 'splash', 'wheel', 'gujiya'].forEach(function (v) {
+            document.getElementById('view-' + v).classList.toggle('hidden', v !== target);
+          });
+          document.querySelectorAll('.nav-link').forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('data-nav') === target);
+          });
+          if (target === 'splash') resizeSplash();
+          if (target === 'rangoli') renderStickerWall();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('[data-nav]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            switchView(el.getAttribute('data-nav'));
+          });
+        });
+
+        // ---------------- BOOTH 1: RANGOLI & STICKER WALL ----------------
+        var CX = 250, CY = 250;
+        var DEFAULT_SAND = '#fbf7ee', DEFAULT_BG = '#f6efe2';
+        function polar(r, deg) {
+          var rad = ((deg - 90) * Math.PI) / 180;
+          return [CX + r * Math.cos(rad), CY + r * Math.sin(rad)];
+        }
+        function ptStr(p) { return p[0].toFixed(2) + ',' + p[1].toFixed(2); }
+        function petalPath(ri, ro, cDeg, half) {
+          var b = polar(ri, cDeg), t = polar(ro, cDeg);
+          var c1 = polar((ri + ro) * 0.56, cDeg - half), c2 = polar((ri + ro) * 0.56, cDeg + half);
+          return 'M ' + ptStr(b) + ' Q ' + ptStr(c1) + ' ' + ptStr(t) + ' Q ' + ptStr(c2) + ' ' + ptStr(b) + ' Z';
+        }
+        function diamondPath(ri, ro, cDeg, half) {
+          var p0 = polar(ri, cDeg), p1 = polar((ri + ro) * 0.5, cDeg - half);
+          var p2 = polar(ro, cDeg), p3 = polar((ri + ro) * 0.5, cDeg + half);
+          return 'M ' + ptStr(p0) + ' L ' + ptStr(p1) + ' L ' + ptStr(p2) + ' L ' + ptStr(p3) + ' Z';
+        }
+        function sectorPath(ri, ro, sDeg, eDeg) {
+          var p1 = polar(ri, sDeg), p2 = polar(ro, sDeg), p3 = polar(ro, eDeg), p4 = polar(ri, eDeg);
+          var la = eDeg - sDeg > 180 ? 1 : 0;
+          if (ri <= 0.1) return 'M ' + CX + ',' + CY + ' L ' + ptStr(p2) + ' A ' + ro + ' ' + ro + ' 0 ' + la + ' 1 ' + ptStr(p3) + ' Z';
+          return 'M ' + ptStr(p1) + ' L ' + ptStr(p2) + ' A ' + ro + ' ' + ro + ' 0 ' + la + ' 1 ' + ptStr(p3) + ' L ' + ptStr(p4) + ' A ' + ri + ' ' + ri + ' 0 ' + la + ' 0 ' + ptStr(p1) + ' Z';
+        }
+        function archPath(rb, rp, sDeg, eDeg) {
+          var ps = polar(rb, sDeg), pe = polar(rb, eDeg), pc = polar(rp, (sDeg + eDeg) / 2);
+          return 'M ' + ptStr(ps) + ' Q ' + ptStr(pc) + ' ' + ptStr(pe) + ' A ' + rb + ' ' + rb + ' 0 0 0 ' + ptStr(ps) + ' Z';
+        }
+        function circlePath(cx, cy, r) {
+          return 'M ' + (cx - r) + ',' + cy + ' A ' + r + ' ' + r + ' 0 1 0 ' + (cx + r) + ',' + cy + ' A ' + r + ' ' + r + ' 0 1 0 ' + (cx - r) + ',' + cy + ' Z';
+        }
+
+        function buildPatterns() {
+          var lotus = [], i;
+          for (i = 0; i < 8; i++) lotus.push({ id: 'lotus-bg-inner-' + i, ring: 'bg-inner', d: sectorPath(26, 86, i * 45, (i + 1) * 45), bg: true });
+          for (i = 0; i < 8; i++) lotus.push({ id: 'lotus-bg-mid-' + i, ring: 'bg-mid', d: sectorPath(86, 132, i * 45, (i + 1) * 45), bg: true });
+          for (i = 0; i < 16; i++) lotus.push({ id: 'lotus-bg-star-' + i, ring: 'bg-star', d: sectorPath(132, 172, i * 22.5, (i + 1) * 22.5), bg: true });
+          for (i = 0; i < 16; i++) lotus.push({ id: 'lotus-bg-outer-' + i, ring: 'bg-outer', d: sectorPath(172, 242, i * 22.5, (i + 1) * 22.5), bg: true });
+          lotus.push({ id: 'lotus-center', ring: 'center', d: circlePath(CX, CY, 26) });
+          for (i = 0; i < 8; i++) lotus.push({ id: 'lotus-inner-' + i, ring: 'inner', d: petalPath(26, 86, i * 45, 22) });
+          for (i = 0; i < 8; i++) lotus.push({ id: 'lotus-mid-' + i, ring: 'mid', d: petalPath(54, 132, i * 45 + 22.5, 21) });
+          for (i = 0; i < 16; i++) lotus.push({ id: 'lotus-star-' + i, ring: 'star', d: diamondPath(106, 174, i * 22.5 + 11.25, 11) });
+          for (i = 0; i < 16; i++) lotus.push({ id: 'lotus-arch-' + i, ring: 'arch', d: archPath(172, 232, i * 22.5, (i + 1) * 22.5) });
+          for (i = 0; i < 16; i++) { var b = polar(218, i * 22.5 + 11.25); lotus.push({ id: 'lotus-bead-' + i, ring: 'bead', d: circlePath(b[0], b[1], 10) }); }
+
+          var chakra = [];
+          for (i = 0; i < 12; i++) chakra.push({ id: 'chakra-bg-ring1-' + i, ring: 'bg-ring1', d: sectorPath(40, 100, i * 30, (i + 1) * 30), bg: true });
+          for (i = 0; i < 12; i++) chakra.push({ id: 'chakra-bg-kite-' + i, ring: 'bg-kite', d: sectorPath(100, 156, i * 30, (i + 1) * 30), bg: true });
+          for (i = 0; i < 24; i++) chakra.push({ id: 'chakra-bg-sun-' + i, ring: 'bg-sun', d: sectorPath(184, 242, i * 15, (i + 1) * 15), bg: true });
+          for (i = 0; i < 8; i++) chakra.push({ id: 'chakra-core-' + i, ring: 'core', d: sectorPath(0, 40, i * 45, (i + 1) * 45) });
+          for (i = 0; i < 12; i++) chakra.push({ id: 'chakra-ring1-' + i, ring: 'ring1', d: petalPath(40, 100, i * 30, 15) });
+          for (i = 0; i < 12; i++) chakra.push({ id: 'chakra-kite-' + i, ring: 'kite', d: diamondPath(86, 156, i * 30 + 15, 14) });
+          for (i = 0; i < 12; i++) chakra.push({ id: 'chakra-band-' + i, ring: 'band', d: sectorPath(156, 184, i * 30, (i + 1) * 30) });
+          for (i = 0; i < 24; i++) chakra.push({ id: 'chakra-sun-' + i, ring: 'sun', d: petalPath(184, 234, i * 15 + 7.5, 9) });
+
+          var peacock = [];
+          for (i = 0; i < 6; i++) peacock.push({ id: 'peacock-bg-rosette-' + i, ring: 'bg-rosette', d: sectorPath(22, 78, i * 60, (i + 1) * 60), bg: true });
+          for (i = 0; i < 12; i++) peacock.push({ id: 'peacock-bg-chevron-' + i, ring: 'bg-chevron', d: sectorPath(78, 124, i * 30, (i + 1) * 30), bg: true });
+          for (i = 0; i < 12; i++) peacock.push({ id: 'peacock-bg-feather-' + i, ring: 'bg-feather', d: sectorPath(124, 206, i * 30, (i + 1) * 30), bg: true });
+          for (i = 0; i < 12; i++) peacock.push({ id: 'peacock-bg-garland-' + i, ring: 'bg-garland', d: sectorPath(206, 242, i * 30 - 15, i * 30 + 15), bg: true });
+          peacock.push({ id: 'peacock-center', ring: 'center', d: circlePath(CX, CY, 22) });
+          for (i = 0; i < 6; i++) peacock.push({ id: 'peacock-rosette-' + i, ring: 'rosette', d: petalPath(22, 78, i * 60, 29) });
+          for (i = 0; i < 12; i++) peacock.push({ id: 'peacock-chevron-' + i, ring: 'chevron', d: diamondPath(68, 126, i * 30 + 15, 15) });
+          for (i = 0; i < 12; i++) peacock.push({ id: 'peacock-feather-' + i, ring: 'feather', d: petalPath(122, 206, i * 30, 16) });
+          for (i = 0; i < 12; i++) { var e = polar(176, i * 30); peacock.push({ id: 'peacock-eye-' + i, ring: 'eye', d: circlePath(e[0], e[1], 11) }); }
+          for (i = 0; i < 12; i++) peacock.push({ id: 'peacock-garland-' + i, ring: 'garland', d: archPath(206, 242, i * 30 - 15, i * 30 + 15) });
+
+          return [
+            { id: 'lotus', name: 'Lotus Blossom', subtitle: '8-fold & 16-fold floral rangoli', segments: lotus },
+            { id: 'chakra', name: 'Royal Chakra', subtitle: '12-fold geometric starburst', segments: chakra },
+            { id: 'peacock', name: 'Peacock Crest', subtitle: '12-feather festival medallion', segments: peacock }
+          ];
+        }
+
+        var PATTERNS = buildPatterns();
+        var patIdx = 0;
+        var mandalaFills = {};
+        var selectedMandalaColor = GULAL_COLORS[0].hex;
+        var eraserOn = false;
+        var symmetryOn = true;
+        var stickerList = [];
+
+        function loadStickers() {
+          if (window.google && google.script && google.script.run) {
+            google.script.run
+              .withSuccessHandler(function (list) {
+                stickerList = Array.isArray(list) ? list : [];
+                renderStickerWall();
+              })
+              .getStickers();
+          } else {
+            try {
+              var raw = localStorage.getItem('holi_courtyard_mandala_stickers_v1');
+              stickerList = raw ? JSON.parse(raw) : [];
+            } catch (err) {
+              stickerList = [];
+            }
+          }
+        }
+        loadStickers();
+
+        function renderPalette() {
+          var palEl = document.getElementById('rangoli-palette');
+          palEl.innerHTML = '';
+          GULAL_COLORS.forEach(function (c) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'swatch-btn' + (!eraserOn && selectedMandalaColor === c.hex ? ' active' : '');
+            btn.innerHTML = '<span class="swatch-dot" style="background:' + c.hex + '"></span><span>' + c.name + '</span>';
+            btn.addEventListener('click', function () {
+              selectedMandalaColor = c.hex;
+              eraserOn = false;
+              document.getElementById('rangoli-eraser-btn').classList.remove('active-dark');
+              document.getElementById('rangoli-eraser-btn').textContent = 'Clear Single Section (Eraser)';
+              renderPalette();
+            });
+            palEl.appendChild(btn);
+          });
+        }
+
+        function renderMandala() {
+          var pat = PATTERNS[patIdx];
+          var svg = document.getElementById('rangoli-svg');
+          svg.innerHTML = '<circle cx="250" cy="250" r="244" fill="#fdf9f0" stroke="#e7dcc7" stroke-width="2" />';
+          var filled = 0;
+
+          pat.segments.forEach(function (seg) {
+            if (mandalaFills[seg.id]) filled++;
+            var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', seg.d);
+            path.setAttribute('fill', mandalaFills[seg.id] || (seg.bg ? DEFAULT_BG : DEFAULT_SAND));
+            path.setAttribute('stroke', seg.bg ? '#8c7a66' : '#2b231a');
+            path.setAttribute('stroke-width', seg.bg ? '1.1' : '1.6');
+            path.setAttribute('stroke-linejoin', 'round');
+            path.style.cursor = 'pointer';
+            path.addEventListener('click', function () {
+              sound.tone(460 + Math.random() * 140, 0.08, 'sine', 0.06, 620);
+              if (symmetryOn) {
+                pat.segments.forEach(function (s) {
+                  if (s.ring === seg.ring) {
+                    if (eraserOn) delete mandalaFills[s.id];
+                    else mandalaFills[s.id] = selectedMandalaColor;
+                  }
+                });
+              } else {
+                if (eraserOn || mandalaFills[seg.id] === selectedMandalaColor) delete mandalaFills[seg.id];
+                else mandalaFills[seg.id] = selectedMandalaColor;
+              }
+              renderMandala();
+            });
+            svg.appendChild(path);
+          });
+
+          document.getElementById('rangoli-meta').textContent =
+            pat.name + ' · ' + pat.subtitle + ' · ' + filled + '/' + pat.segments.length + ' sections filled';
+        }
+
+        function renderStickerWall() {
+          var box = document.getElementById('sticker-wall-box');
+          var countEl = document.getElementById('sticker-wall-count');
+          var clearBtn = document.getElementById('clear-wall-btn');
+          countEl.textContent =
+            'Submitted mandalas land randomly as stickers and stack over earlier creations · ' +
+            stickerList.length + ' ' + (stickerList.length === 1 ? 'sticker' : 'stickers') + ' posted';
+          clearBtn.classList.toggle('hidden', stickerList.length === 0);
+
+          if (stickerList.length === 0) {
+            box.innerHTML =
+              '<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#5c4e41;">' +
+              '<p style="margin:0;font-weight:600;font-size:14px;">The sticker wall is ready for the first rangoli!</p>' +
+              '<p style="margin:4px 0 0;font-size:12px;color:#8c7a66;">Color a mandala above and click “Post Sticker to Wall” to stick it here.</p></div>';
+            return;
+          }
+
+          box.innerHTML = '';
+          stickerList.forEach(function (st, idx) {
+            var pat = PATTERNS.find(function (p) { return p.id === st.patternId; }) || PATTERNS[0];
+            var wrap = document.createElement('div');
+            wrap.className = 'sticker-item';
+            wrap.style.left = st.xPct + '%';
+            wrap.style.top = st.yPct + '%';
+            wrap.style.zIndex = String(idx + 1);
+            wrap.style.transform = 'translate(-50%, -50%) rotate(' + st.rotation + 'deg) scale(' + st.scale + ')';
+
+            var svgHtml = '<svg viewBox="0 0 500 500" style="display:block;width:100%;height:100%"><circle cx="250" cy="250" r="244" fill="#fdf9f0" />';
+            pat.segments.forEach(function (seg) {
+              var fc = (st.fills && st.fills[seg.id]) || (seg.bg ? DEFAULT_BG : DEFAULT_SAND);
+              svgHtml += '<path d="' + seg.d + '" fill="' + fc + '" stroke="' + (seg.bg ? '#8c7a66' : '#2b231a') + '" stroke-width="' + (seg.bg ? '1.1' : '1.6') + '" stroke-linejoin="round" />';
+            });
+            svgHtml += '</svg>';
+            wrap.innerHTML = '<div class="sticker-badge">' + svgHtml + '</div>';
+            box.appendChild(wrap);
+          });
+        }
+
+        document.getElementById('rangoli-eraser-btn').addEventListener('click', function () {
+          eraserOn = !eraserOn;
+          this.classList.toggle('active-dark', eraserOn);
+          this.textContent = eraserOn ? 'Sand Eraser Active' : 'Clear Single Section (Eraser)';
+          renderPalette();
+        });
+
+        document.getElementById('symmetry-toggle').addEventListener('click', function () {
+          symmetryOn = !symmetryOn;
+          this.classList.toggle('on', symmetryOn);
+          this.setAttribute('aria-checked', String(symmetryOn));
+          document.getElementById('symmetry-desc').textContent = symmetryOn
+            ? 'Clicking one petal or gap fills the whole ring.'
+            : 'Freehand mode: fills one section at a time.';
+        });
+
+        document.getElementById('switch-pattern-btn').addEventListener('click', function () {
+          patIdx = (patIdx + 1) % PATTERNS.length;
+          mandalaFills = {};
+          sound.tone(540, 0.1, 'sine', 0.05, 720);
+          renderMandala();
+        });
+
+        document.getElementById('clear-mandala-btn').addEventListener('click', function () {
+          mandalaFills = {};
+          sound.tone(360, 0.12, 'sine', 0.05, 220);
+          renderMandala();
+        });
+
+        document.getElementById('post-sticker-btn').addEventListener('click', function () {
+          var newSticker = {
+            id: 'sticker-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            patternId: PATTERNS[patIdx].id,
+            fills: Object.assign({}, mandalaFills),
+            xPct: 12 + Math.random() * 76,
+            yPct: 18 + Math.random() * 64,
+            rotation: Math.round((Math.random() - 0.5) * 34),
+            scale: 0.9 + Math.random() * 0.24
+          };
+          sound.fanfare();
+          if (window.google && google.script && google.script.run) {
+            stickerList.push(newSticker);
+            renderStickerWall();
+            google.script.run
+              .withSuccessHandler(function (updated) {
+                if (Array.isArray(updated)) {
+                  stickerList = updated;
+                  renderStickerWall();
+                }
+              })
+              .addSticker(newSticker);
+          } else {
+            stickerList.push(newSticker);
+            if (stickerList.length > 50) stickerList = stickerList.slice(-50);
+            try { localStorage.setItem('holi_courtyard_mandala_stickers_v1', JSON.stringify(stickerList)); } catch (err) {}
+            renderStickerWall();
+          }
+          document.getElementById('sticker-wall-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        document.getElementById('clear-wall-btn').addEventListener('click', function () {
+          stickerList = [];
+          renderStickerWall();
+          if (window.google && google.script && google.script.run) {
+            google.script.run.clearStickers();
+          } else {
+            try { localStorage.removeItem('holi_courtyard_mandala_stickers_v1'); } catch (err) {}
+          }
+        });
+
+        renderPalette();
+        renderMandala();
+
+        // ---------------- BOOTH 2: COLOR-SPLASH COURTYARD ----------------
+        var splashStage = document.getElementById('splash-stage');
+        var pigCanvas = document.getElementById('splash-pigment');
+        var fxCanvas = document.getElementById('splash-fx');
+        var pigCtx = pigCanvas.getContext('2d');
+        var fxCtx = fxCanvas.getContext('2d');
+        var splashTool = 'powder';
+        var splashColor = GULAL_COLORS[0].hex;
+        var rainbowOn = true;
+        var splashColorIdx = 0;
+        var splashParts = [];
+        var splashCheers = [];
+        var rinseWave = { active: false, x: 0 };
+        var isSplashing = false;
+        var lastSplashPt = null;
+        var splashStrokeCount = 0;
+        var CHEERS = ['Bura Na Mano, Holi Hai!', 'Holi Hai!', 'Bura Na Mano, Holi Hai!', 'Rang Barse!'];
+
+        function drawFloor(ctx, w, h) {
+          var grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#fdf7eb');
+          grad.addColorStop(1, '#f3e7d2');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(176, 152, 120, 0.16)';
+          ctx.lineWidth = 1;
+          for (var x = 0; x < w; x += 72) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (var y = 0; y < h; y += 72) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        }
+
+        function resizeSplash() {
+          var rect = splashStage.getBoundingClientRect();
+          if (rect.width < 10) return;
+          var w = Math.floor(rect.width), h = Math.floor(rect.height);
+          var temp = document.createElement('canvas');
+          temp.width = pigCanvas.width || w;
+          temp.height = pigCanvas.height || h;
+          if (pigCanvas.width > 0 && pigCanvas.height > 0) temp.getContext('2d').drawImage(pigCanvas, 0, 0);
+          pigCanvas.width = w; pigCanvas.height = h;
+          fxCanvas.width = w; fxCanvas.height = h;
+          drawFloor(pigCtx, w, h);
+          if (temp.width > 0 && temp.height > 0) pigCtx.drawImage(temp, 0, 0);
+        }
+        window.addEventListener('resize', function () { if (currentView === 'splash') resizeSplash(); });
+
+        function renderSplashSwatches() {
+          var wrap = document.getElementById('splash-swatches');
+          wrap.innerHTML = '';
+          GULAL_COLORS.forEach(function (c) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'color-dot-btn' + (!rainbowOn && splashColor === c.hex ? ' active' : '');
+            b.style.background = c.hex;
+            b.title = c.name;
+            b.addEventListener('click', function () {
+              splashColor = c.hex;
+              rainbowOn = false;
+              updateRainbowBtn();
+              renderSplashSwatches();
+            });
+            wrap.appendChild(b);
+          });
+        }
+
+        function updateRainbowBtn() {
+          var rb = document.getElementById('rainbow-shuffle-btn');
+          rb.textContent = 'Rainbow Shuffle: ' + (rainbowOn ? 'On' : 'Off');
+          rb.style.borderColor = rainbowOn ? '#e11d74' : '#dfd2ba';
+          rb.style.background = rainbowOn ? '#fdf2f8' : '#ffffff';
+          rb.style.color = rainbowOn ? '#be185d' : '#5c4e41';
+        }
+        renderSplashSwatches();
+
+        document.querySelectorAll('[data-splash-tool]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            splashTool = btn.getAttribute('data-splash-tool');
+            document.querySelectorAll('[data-splash-tool]').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+          });
+        });
+
+        document.getElementById('rainbow-shuffle-btn').addEventListener('click', function () {
+          rainbowOn = !rainbowOn;
+          updateRainbowBtn();
+          renderSplashSwatches();
+        });
+
+        document.getElementById('rinse-courtyard-btn').addEventListener('click', function () {
+          rinseWave = { active: true, x: 0 };
+          splashCheers = [];
+          sound.tone(420, 0.25, 'sine', 0.06, 260);
+        });
+
+        function nextSplashColor(adv) {
+          if (!rainbowOn) return splashColor;
+          if (adv) splashColorIdx = (splashColorIdx + 1) % GULAL_COLORS.length;
+          return GULAL_COLORS[splashColorIdx].hex;
+        }
+
+        function spawnSplashCheer(x, y, col) {
+          splashCheers.push({
+            x: Math.min(Math.max(120, x), fxCanvas.width - 120),
+            y: Math.max(50, y - 16),
+            vy: -1.15,
+            text: CHEERS[Math.floor(Math.random() * CHEERS.length)],
+            color: col,
+            alpha: 1.2
+          });
+        }
+
+        function throwPowder(x, y, isClick) {
+          var col = nextSplashColor(isClick || splashStrokeCount % 4 === 0);
+          var r = isClick ? 46 : 30;
+          pigCtx.save();
+          pigCtx.globalAlpha = 0.24;
+          var rg = pigCtx.createRadialGradient(x, y, 2, x, y, r);
+          rg.addColorStop(0, col);
+          rg.addColorStop(1, 'rgba(255,255,255,0)');
+          pigCtx.fillStyle = rg;
+          pigCtx.beginPath();
+          pigCtx.arc(x, y, r, 0, Math.PI * 2);
+          pigCtx.fill();
+          pigCtx.globalAlpha = 0.55;
+          pigCtx.fillStyle = col;
+          var grains = isClick ? 28 : 14;
+          for (var i = 0; i < grains; i++) {
+            var a = Math.random() * Math.PI * 2, d = Math.random() * r * 0.95;
+            pigCtx.beginPath();
+            pigCtx.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 + Math.random() * 2.2, 0, Math.PI * 2);
+            pigCtx.fill();
+          }
+          pigCtx.restore();
+
+          var pc = isClick ? 12 : 5;
+          for (var j = 0; j < pc; j++) {
+            var ang = Math.random() * Math.PI * 2, spd = 0.8 + Math.random() * 2.6;
+            splashParts.push({
+              x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 14,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.4,
+              r: 14 + Math.random() * 18, alpha: 0.45, color: col, kind: 'puff'
+            });
+          }
+          if (isClick || splashStrokeCount % 10 === 0) sound.tone(280 + Math.random() * 110, 0.11, 'sine', 0.04, 160);
+          if (isClick || splashStrokeCount % 14 === 0) spawnSplashCheer(x, y, col);
+        }
+
+        function popBalloon(x, y) {
+          var col = nextSplashColor(true);
+          pigCtx.save();
+          pigCtx.fillStyle = col;
+          pigCtx.globalAlpha = 0.62;
+          pigCtx.beginPath();
+          pigCtx.arc(x, y, 22 + Math.random() * 10, 0, Math.PI * 2);
+          pigCtx.fill();
+          for (var i = 0; i < 16; i++) {
+            var a = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.3;
+            var len = 26 + Math.random() * 44;
+            var tx = x + Math.cos(a) * len, ty = y + Math.sin(a) * len;
+            pigCtx.lineWidth = 2 + Math.random() * 4;
+            pigCtx.strokeStyle = col;
+            pigCtx.lineCap = 'round';
+            pigCtx.beginPath(); pigCtx.moveTo(x, y); pigCtx.lineTo(tx, ty); pigCtx.stroke();
+            pigCtx.beginPath(); pigCtx.arc(tx, ty, 3 + Math.random() * 4, 0, Math.PI * 2); pigCtx.fill();
+          }
+          pigCtx.restore();
+          for (var j = 0; j < 18; j++) {
+            var ang = Math.random() * Math.PI * 2, spd = 2.5 + Math.random() * 4.5;
+            splashParts.push({
+              x: x, y: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 2.2,
+              r: 2.5 + Math.random() * 3.5, alpha: 0.9, color: col, kind: 'drop'
+            });
+          }
+          sound.tone(320, 0.1, 'sine', 0.08, 720);
+          spawnSplashCheer(x, y, col);
+        }
+
+        fxCanvas.addEventListener('pointerdown', function (e) {
+          fxCanvas.setPointerCapture(e.pointerId);
+          isSplashing = true;
+          var rect = fxCanvas.getBoundingClientRect();
+          var pt = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+          lastSplashPt = pt;
+          splashStrokeCount++;
+          if (splashTool === 'balloon') popBalloon(pt.x, pt.y);
+          else throwPowder(pt.x, pt.y, true);
+        });
+        fxCanvas.addEventListener('pointermove', function (e) {
+          if (!isSplashing) return;
+          var rect = fxCanvas.getBoundingClientRect();
+          var pt = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+          var dist = lastSplashPt ? Math.hypot(pt.x - lastSplashPt.x, pt.y - lastSplashPt.y) : 999;
+          if (splashTool === 'balloon' && dist > 64) { lastSplashPt = pt; popBalloon(pt.x, pt.y); }
+          else if (splashTool === 'powder' && dist > 14) { lastSplashPt = pt; splashStrokeCount++; throwPowder(pt.x, pt.y, false); }
+        });
+        fxCanvas.addEventListener('pointerup', function () { isSplashing = false; lastSplashPt = null; });
+        fxCanvas.addEventListener('pointercancel', function () { isSplashing = false; lastSplashPt = null; });
+
+        function renderSplashLoop() {
+          if (currentView === 'splash') {
+            var w = fxCanvas.width, h = fxCanvas.height;
+            fxCtx.clearRect(0, 0, w, h);
+            for (var i = splashParts.length - 1; i >= 0; i--) {
+              var p = splashParts[i];
+              p.x += p.vx; p.y += p.vy;
+              if (p.kind === 'puff') { p.vx *= 0.94; p.vy *= 0.94; p.r += 0.55; p.alpha -= 0.02; }
+              else { p.vy += 0.22; p.vx *= 0.97; p.alpha -= 0.025; }
+              if (p.alpha <= 0) { splashParts.splice(i, 1); continue; }
+              fxCtx.save();
+              fxCtx.globalAlpha = p.alpha;
+              if (p.kind === 'puff') {
+                var rg = fxCtx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.r);
+                rg.addColorStop(0, p.color);
+                rg.addColorStop(1, 'rgba(255,255,255,0)');
+                fxCtx.fillStyle = rg;
+                fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fxCtx.fill();
+              } else {
+                fxCtx.fillStyle = p.color;
+                fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fxCtx.fill();
+              }
+              fxCtx.restore();
+            }
+            for (var c = splashCheers.length - 1; c >= 0; c--) {
+              var ch = splashCheers[c];
+              ch.y += ch.vy; ch.alpha -= 0.011;
+              if (ch.alpha <= 0) { splashCheers.splice(c, 1); continue; }
+              fxCtx.save();
+              fxCtx.globalAlpha = Math.min(1, ch.alpha);
+              fxCtx.font = '700 20px Georgia, serif';
+              fxCtx.textAlign = 'center';
+              fxCtx.strokeStyle = 'rgba(34,28,22,0.25)';
+              fxCtx.lineWidth = 4;
+              fxCtx.strokeText(ch.text, ch.x, ch.y);
+              fxCtx.fillStyle = ch.color;
+              fxCtx.fillText(ch.text, ch.x, ch.y);
+              fxCtx.restore();
+            }
+            if (rinseWave.active) {
+              rinseWave.x += Math.max(18, w * 0.045);
+              var wx = rinseWave.x;
+              pigCtx.save();
+              pigCtx.beginPath(); pigCtx.rect(0, 0, wx, h); pigCtx.clip();
+              drawFloor(pigCtx, w, h);
+              pigCtx.restore();
+              var wg = fxCtx.createLinearGradient(wx - 70, 0, wx + 18, 0);
+              wg.addColorStop(0, 'rgba(56,189,248,0)');
+              wg.addColorStop(0.7, 'rgba(56,189,248,0.35)');
+              wg.addColorStop(1, 'rgba(255,255,255,0.85)');
+              fxCtx.fillStyle = wg;
+              fxCtx.fillRect(wx - 70, 0, 88, h);
+              if (wx > w + 80) { rinseWave.active = false; drawFloor(pigCtx, w, h); }
+            }
+          }
+          requestAnimationFrame(renderSplashLoop);
+        }
+        requestAnimationFrame(renderSplashLoop);
+
+        // ---------------- BOOTH 3: WHEEL OF COLORS ----------------
+        var wheelSvg = document.getElementById('wheel-svg');
+        var WC = 190, WR = 166, SLICE = 360 / GULAL_COLORS.length;
+        function wPolar(r, deg) {
+          var rad = ((deg - 90) * Math.PI) / 180;
+          return [WC + r * Math.cos(rad), WC + r * Math.sin(rad)];
+        }
+        var wHtml = '<circle cx="' + WC + '" cy="' + WC + '" r="' + (WR + 10) + '" fill="#faf5ec" stroke="#dfd2ba" stroke-width="3" />';
+        GULAL_COLORS.forEach(function (c, idx) {
+          var sd = idx * SLICE, ed = (idx + 1) * SLICE, md = sd + SLICE / 2;
+          var p1 = wPolar(WR, sd), p2 = wPolar(WR, ed), tp = wPolar(WR * 0.62, md);
+          wHtml += '<path d="M ' + WC + ' ' + WC + ' L ' + p1[0] + ' ' + p1[1] + ' A ' + WR + ' ' + WR + ' 0 0 1 ' + p2[0] + ' ' + p2[1] + ' Z" fill="' + c.hex + '" stroke="#fffdf9" stroke-width="3" />';
+          wHtml += '<text x="' + tp[0] + '" y="' + tp[1] + '" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + md + ' ' + tp[0] + ' ' + tp[1] + ')">' + c.name.split(' ')[0] + '</text>';
+        });
+        wHtml += '<circle cx="' + WC + '" cy="' + WC + '" r="28" fill="#fffdf9" stroke="#221c16" stroke-width="4" />';
+        wHtml += '<circle cx="' + WC + '" cy="' + WC + '" r="10" fill="#f59e0b" />';
+        wheelSvg.innerHTML = wHtml;
+
+        var wheelRot = 0;
+        var wheelSpinning = false;
+        var lastFortuneByColor = {};
+        var resultPane = document.getElementById('wheel-result-pane');
+        resultPane.innerHTML =
+          '<div class="panel" style="min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-style:dashed;">' +
+          '<h2 style="margin:0;font-size:24px">Your Spring Color Awaits</h2>' +
+          '<p style="margin:10px auto 0;max-width:380px;font-size:14px;line-height:1.6;color:#6b5b4b;">Give the wheel a spin to reveal your traditional Holi shade, its springtime meaning, and a screenshot-ready Holi fortune card.</p></div>';
+
+        document.getElementById('spin-wheel-btn').addEventListener('click', function () {
+          if (wheelSpinning) return;
+          wheelSpinning = true;
+          var spinBtn = this;
+          spinBtn.textContent = 'Spinning...';
+          spinBtn.disabled = true;
+
+          var startRot = wheelRot;
+          var extra = 1440 + Math.random() * 720;
+          var mod = (startRot + extra) % SLICE;
+          if (mod < 5 || mod > SLICE - 5) extra += 14;
+          var dur = 3600;
+          var st = performance.now();
+          var lastCross = Math.floor(startRot / SLICE);
+
+          function animWheel(now) {
+            var t = Math.min(1, (now - st) / dur);
+            var eased = 1 - Math.pow(1 - t, 3);
+            var cur = startRot + extra * eased;
+            wheelRot = cur;
+            wheelSvg.style.transform = 'rotate(' + cur + 'deg)';
+            var cs = Math.floor(cur / SLICE);
+            if (cs !== lastCross) { lastCross = cs; sound.tone(620, 0.035, 'triangle', 0.04, 420); }
+            if (t < 1) {
+              requestAnimationFrame(animWheel);
+            } else {
+              wheelSpinning = false;
+              spinBtn.disabled = false;
+              spinBtn.textContent = 'Spin Again';
+              var norm = ((360 - (cur % 360)) + 360) % 360;
+              var idx = Math.floor(norm / SLICE) % GULAL_COLORS.length;
+              var landed = GULAL_COLORS[idx];
+              var pool = landed.fortunes;
+              var prevIdx = lastFortuneByColor[landed.id];
+              var fIdx = Math.floor(Math.random() * pool.length);
+              if (pool.length > 1 && fIdx === prevIdx) {
+                fIdx = (fIdx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+              }
+              lastFortuneByColor[landed.id] = fIdx;
+              var chosenFortune = pool[fIdx];
+              sound.fanfare();
+
+              var blessingHtml = chosenFortune !== landed.blessing
+                ? '<p style="margin:14px 0 0;font-size:15px;line-height:1.65;color:#3a3127;">' + landed.blessing + '</p>'
+                : '';
+
+              resultPane.innerHTML =
+                '<div class="fortune-card" style="border:6px solid ' + landed.hex + '">' +
+                '<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;">' +
+                '<span style="color:' + landed.hex + '">' + landed.name + ' · ' + landed.meaningTitle + '</span>' +
+                '<span style="color:#8a7966">Your Spring Fortune</span></div>' +
+                '<h2 style="margin:12px 0 0;font-size:32px;color:#221c16">Bura Na Mano, Holi Hai!</h2>' +
+                '<p style="margin:8px 0 0;font-size:14px;font-weight:500;color:#6b5b4b">' + landed.meaningSubtitle + '</p>' +
+                blessingHtml +
+                '<div class="fortune-box" style="background:' + landed.lightHex + ';border-color:' + landed.hex + '35">' +
+                '<span style="display:block;font-size:12px;font-weight:700;color:' + landed.hex + '">Your Spin Fortune</span>' +
+                '<p style="margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.55;color:#221c16">“' + chosenFortune + '”</p></div>' +
+                '<div style="margin-top:20px;padding-top:14px;border-top:1px solid #efe5d5;display:flex;justify-content:space-between;font-size:12px;color:#7c6a58;">' +
+                '<span>Wishing you a bright &amp; joyful spring</span><strong style="color:#221c16">Holi Courtyard</strong></div></div>';
+            }
+          }
+          requestAnimationFrame(animWheel);
+        });
+
+        // ---------------- BOOTH 4: GUJIYA & GULAL DASH ----------------
+        var gCanvas = document.getElementById('gujiya-canvas');
+        var gCtx = gCanvas.getContext('2d');
+        var GW = 820, GH = 460, BW = 104, BH = 38, BY = GH - 54;
+        var gState = 'TITLE', basketX = GW / 2, gKeys = { left: false, right: false };
+        var gTime = 45, gStats = { score: 0, gujiyas: 0, thandai: 0, garlands: 0, bucketsHit: 0 };
+        var gStreak = 0, gBest = 0, gItems = [], gPopups = [], gConf = [], gShake = 0, gSpawn = 0, gUiAcc = 0, gLast = performance.now();
+
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') gKeys.left = true;
+          if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') gKeys.right = true;
+        });
+        window.addEventListener('keyup', function (e) {
+          if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') gKeys.left = false;
+          if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') gKeys.right = false;
+        });
+
+        function bindSteer(id, dir) {
+          var el = document.getElementById(id);
+          el.addEventListener('pointerdown', function () { gKeys[dir] = true; });
+          el.addEventListener('pointerup', function () { gKeys[dir] = false; });
+          el.addEventListener('pointerleave', function () { gKeys[dir] = false; });
+        }
+        bindSteer('steer-left-btn', 'left');
+        bindSteer('steer-right-btn', 'right');
+
+        function moveBasketPointer(e) {
+          if (gState !== 'PLAYING') return;
+          var rect = gCanvas.getBoundingClientRect();
+          var x = (e.clientX - rect.left) * (GW / rect.width);
+          basketX = Math.max(BW / 2 + 8, Math.min(GW - BW / 2 - 8, x));
+        }
+        gCanvas.addEventListener('pointermove', moveBasketPointer);
+        gCanvas.addEventListener('pointerdown', moveBasketPointer);
+
+        function startDash() {
+          basketX = GW / 2;
+          gItems = []; gPopups = []; gConf = [];
+          gStats = { score: 0, gujiyas: 0, thandai: 0, garlands: 0, bucketsHit: 0 };
+          gStreak = 0; gTime = 45; gShake = 0; gSpawn = 0;
+          gState = 'PLAYING';
+          document.getElementById('arcade-title-overlay').classList.add('hidden');
+          document.getElementById('arcade-over-overlay').classList.add('hidden');
+          document.getElementById('hud-time').textContent = '45.0s';
+          document.getElementById('hud-score').textContent = '0';
+          document.getElementById('hud-streak').textContent = '0';
+          sound.tone(520, 0.14, 'triangle', 0.06, 780);
+        }
+        document.getElementById('start-dash-btn').addEventListener('click', startDash);
+        document.getElementById('play-again-btn').addEventListener('click', startDash);
+
+        function dashLoop(now) {
+          var dt = Math.min(0.05, (now - gLast) / 1000);
+          gLast = now;
+          if (currentView === 'gujiya') {
+            gCtx.save();
+            if (gShake > 0) {
+              gShake = Math.max(0, gShake - dt * 2.5);
+              gCtx.translate((Math.random() - 0.5) * gShake * 7, (Math.random() - 0.5) * gShake * 7);
+            }
+            var bg = gCtx.createLinearGradient(0, 0, 0, GH);
+            bg.addColorStop(0, '#fff8eb'); bg.addColorStop(0.82, '#faf0dd'); bg.addColorStop(1, '#eadbc2');
+            gCtx.fillStyle = bg; gCtx.fillRect(0, 0, GW, GH);
+
+            if (gState === 'PLAYING') {
+              if (gKeys.left) basketX -= 520 * dt;
+              if (gKeys.right) basketX += 520 * dt;
+              basketX = Math.max(BW / 2 + 8, Math.min(GW - BW / 2 - 8, basketX));
+              gTime = Math.max(0, gTime - dt);
+              var elapsed = 45 - gTime;
+              gSpawn -= dt;
+              if (gSpawn <= 0) {
+                var r = Math.random(), bc = elapsed > 25 ? 0.28 : 0.22;
+                var kind = r < bc ? 'bucket' : r < bc + 0.16 ? 'garland' : r < bc + 0.38 ? 'thandai' : 'gujiya';
+                var base = kind === 'garland' ? 210 : kind === 'bucket' ? 200 : 175;
+                gItems.push({ kind: kind, x: 38 + Math.random() * (GW - 76), y: -28, vy: (base + Math.random() * 55) * (1 + (elapsed / 45) * 0.48), rot: 0, spin: (Math.random() - 0.5) * 1.4 });
+                gSpawn = elapsed > 28 ? 0.42 : 0.56;
+              }
+              for (var i = gItems.length - 1; i >= 0; i--) {
+                var it = gItems[i];
+                it.y += it.vy * dt; it.rot += it.spin * dt;
+                if (Math.abs(it.x - basketX) < BW / 2 + 12 && it.y + 22 >= BY && it.y - 22 <= BY + 24) {
+                  gItems.splice(i, 1);
+                  if (it.kind === 'bucket') {
+                    gStats.score = Math.max(0, gStats.score - 15); gStats.bucketsHit++; gStreak = 0; gShake = 1;
+                    sound.tone(210, 0.18, 'sawtooth', 0.06, 95);
+                    gPopups.push({ x: it.x, y: BY - 10, text: 'Splash! -15', color: '#0284c7', alpha: 1 });
+                  } else {
+                    gStreak++;
+                    var mult = gStreak >= 6 ? 2 : 1;
+                    var pts = (it.kind === 'garland' ? 30 : it.kind === 'thandai' ? 20 : 10) * mult;
+                    gStats.score += pts;
+                    if (it.kind === 'gujiya') gStats.gujiyas++;
+                    if (it.kind === 'thandai') gStats.thandai++;
+                    if (it.kind === 'garland') gStats.garlands++;
+                    sound.tone(660, 0.09, 'sine', 0.07, 940);
+                    gPopups.push({ x: it.x, y: BY - 10, text: mult > 1 ? '+' + pts + ' (2x!)' : '+' + pts, color: it.kind === 'garland' ? '#ea580c' : '#16a34a', alpha: 1 });
+                  }
+                  document.getElementById('hud-score').textContent = String(gStats.score);
+                  document.getElementById('hud-streak').textContent = gStreak >= 6 ? '2x' : String(gStreak);
+                  continue;
+                }
+                if (it.y > GH + 35) gItems.splice(i, 1);
+              }
+              gUiAcc += dt;
+              if (gUiAcc >= 0.1) { gUiAcc = 0; document.getElementById('hud-time').textContent = gTime.toFixed(1) + 's'; }
+              if (gTime <= 0) {
+                gState = 'OVER';
+                gBest = Math.max(gBest, gStats.score);
+                document.getElementById('hud-time').textContent = '0.0s';
+                document.getElementById('final-score-line').innerHTML =
+                  'Final Score: <strong class="mono" style="color:#16a34a">' + gStats.score + '</strong> · Session Best: <strong class="mono">' + gBest + '</strong>';
+                document.getElementById('final-breakdown').innerHTML =
+                  '<div>Gujiyas: <strong class="mono">' + gStats.gujiyas + '</strong></div>' +
+                  '<div>Thandai Cups: <strong class="mono">' + gStats.thandai + '</strong></div>' +
+                  '<div>Garlands: <strong class="mono">' + gStats.garlands + '</strong></div>' +
+                  '<div>Buckets Hit: <strong class="mono">' + gStats.bucketsHit + '</strong></div>';
+                document.getElementById('arcade-over-overlay').classList.remove('hidden');
+                for (var c = 0; c < 80; c++) gConf.push({ x: Math.random() * GW, y: Math.random() * GH * 0.4, vx: (Math.random() - 0.5) * 260, vy: -(80 + Math.random() * 180), color: GULAL_COLORS[Math.floor(Math.random() * GULAL_COLORS.length)].hex, size: 4 + Math.random() * 5, alpha: 1 });
+                sound.fanfare();
+              }
+            }
+
+            gItems.forEach(function (it) {
+              gCtx.save(); gCtx.translate(it.x, it.y); gCtx.rotate(it.rot);
+              if (it.kind === 'gujiya') {
+                gCtx.fillStyle = '#f59e0b'; gCtx.strokeStyle = '#92400e'; gCtx.lineWidth = 2;
+                gCtx.beginPath(); gCtx.moveTo(-20, 4); gCtx.quadraticCurveTo(0, -22, 20, 4); gCtx.quadraticCurveTo(0, 14, -20, 4); gCtx.closePath(); gCtx.fill(); gCtx.stroke();
+              } else if (it.kind === 'thandai') {
+                gCtx.fillStyle = '#c2410c'; gCtx.beginPath(); gCtx.moveTo(-13, -10); gCtx.lineTo(13, -10); gCtx.lineTo(9, 16); gCtx.lineTo(-9, 16); gCtx.closePath(); gCtx.fill();
+                gCtx.fillStyle = '#fef3c7'; gCtx.beginPath(); gCtx.ellipse(0, -10, 13, 5, 0, 0, Math.PI * 2); gCtx.fill();
+              } else if (it.kind === 'garland') {
+                for (var a = 0; a < 8; a++) {
+                  var ang = (a * Math.PI * 2) / 8;
+                  gCtx.fillStyle = a % 2 === 0 ? '#f59e0b' : '#ea580c';
+                  gCtx.beginPath(); gCtx.arc(Math.cos(ang) * 14, Math.sin(ang) * 14, 6.5, 0, Math.PI * 2); gCtx.fill();
+                }
+              } else {
+                gCtx.strokeStyle = '#334155'; gCtx.lineWidth = 2.5; gCtx.beginPath(); gCtx.arc(0, -10, 13, Math.PI, 0); gCtx.stroke();
+                gCtx.fillStyle = '#64748b'; gCtx.beginPath(); gCtx.moveTo(-15, -10); gCtx.lineTo(15, -10); gCtx.lineTo(11, 16); gCtx.lineTo(-11, 16); gCtx.closePath(); gCtx.fill();
+                gCtx.fillStyle = '#38bdf8'; gCtx.beginPath(); gCtx.ellipse(0, -10, 15, 4.5, 0, 0, Math.PI * 2); gCtx.fill();
+              }
+              gCtx.restore();
+            });
+
+            // Basket
+            gCtx.save(); gCtx.translate(basketX, BY);
+            gCtx.fillStyle = '#b45309'; gCtx.strokeStyle = '#78350f'; gCtx.lineWidth = 2.5;
+            gCtx.beginPath(); gCtx.moveTo(-BW / 2, 0); gCtx.lineTo(BW / 2, 0); gCtx.lineTo(BW / 2 - 12, BH); gCtx.lineTo(-BW / 2 + 12, BH); gCtx.closePath(); gCtx.fill(); gCtx.stroke();
+            gCtx.fillStyle = '#e11d74'; gCtx.fillRect(-BW / 2 - 4, -5, BW + 8, 9);
+            gCtx.restore();
+
+            for (var p = gPopups.length - 1; p >= 0; p--) {
+              var pop = gPopups[p]; pop.y -= 48 * dt; pop.alpha -= 1.35 * dt;
+              if (pop.alpha <= 0) { gPopups.splice(p, 1); continue; }
+              gCtx.save(); gCtx.globalAlpha = pop.alpha; gCtx.font = '700 18px sans-serif'; gCtx.textAlign = 'center'; gCtx.fillStyle = pop.color; gCtx.fillText(pop.text, pop.x, pop.y); gCtx.restore();
+            }
+            for (var k = gConf.length - 1; k >= 0; k--) {
+              var cf = gConf[k]; cf.x += cf.vx * dt; cf.y += cf.vy * dt; cf.vy += 320 * dt; cf.alpha -= 0.35 * dt;
+              if (cf.alpha <= 0 || cf.y > GH + 20) { gConf.splice(k, 1); continue; }
+              gCtx.save(); gCtx.globalAlpha = cf.alpha; gCtx.fillStyle = cf.color; gCtx.fillRect(cf.x, cf.y, cf.size, cf.size); gCtx.restore();
+            }
+            gCtx.restore();
+          }
+          requestAnimationFrame(dashLoop);
+        }
+        requestAnimationFrame(dashLoop);
+      })();
+    </script>
+  </body>
+</html>
